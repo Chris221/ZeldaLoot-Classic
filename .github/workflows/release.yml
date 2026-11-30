@@ -26,4 +26,8 @@ jobs:
         with:
           fetch-depth: 0 # the packager needs the tags and history
 
+      # Just this version's changelog section, and the tag must match ## Version: in the TOCs.
+      - name: Release notes
+        run: bash tools/release-notes.sh "$GITHUB_REF_NAME"
+
       - uses: BigWigsMods/packager@v2
