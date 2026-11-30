@@ -12,6 +12,8 @@ The tag starts `.github/workflows/release.yml`. The [BigWigs packager](https://g
 
 The packager reads each TOC's game version from its `## Interface:` line. `ZeldaLoot_Classic_Wrath.toc` carries the Titan Reforged interface (3.80.x), so it is uploaded as Titan; `ZeldaLoot_Classic_Camelot.toc` (1.60.x) is uploaded as WoW Forever.
 
+The packager uploads files only: it never changes the project description on CurseForge, Wago or WoWInterface. When the README changes in a way players should see, paste it into each site's description by hand.
+
 Every pull request runs the packager as a dry run (`.github/workflows/package.yml`): the log lists the zip's contents and the zip is kept as a build artifact. You can also start it by hand from the Actions tab.
 
 `npm run build` still builds `build/ZeldaLoot_Classic_v<version>.zip` and `build/release.json` locally, for testing a build by hand.
