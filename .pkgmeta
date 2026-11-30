@@ -1,0 +1,21 @@
+# BigWigs packager (.github/workflows/release.yml). The TOCs sit at the repo root, so the
+# zip is the root folder minus the paths below. package-as is required: without it the
+# packager takes the name from the shortest TOC, sees the "_Classic" ending as an
+# expansion suffix and stops with "Ambiguous addon name".
+package-as: ZeldaLoot_Classic
+
+ignore:
+  - README.md
+  - CHANGELOG.md
+  - CONTRIBUTING.md
+  - LICENSE
+  - Images
+  - Old Sounds
+  - build
+  - build.js
+  - package.json
+  - package-lock.json
+
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown
