@@ -1,7 +1,7 @@
 # [ZeldaLoot Classic](https://www.curseforge.com/wow/addons/zeldaloot-classic)
 
 ## Changes
-### Unreleased
+### Changes in 2.5.0
 - ZeldaLoot's Lua errors now go to [Snag](https://github.com/Chris221/Snag), which addon managers install with ZeldaLoot. When ZeldaLoot hits a bug, a chat line says so; type `/snag` to copy the report and paste it at chrissiena.com/bugs. `/zl bug` points you there
 
 ### Changes in 2.4.0
