@@ -17,6 +17,8 @@
 ## IconTexture: Interface\AddOns\ZeldaLoot_Classic\Media\icon
 
 ## SavedVariables: ZL_config ZL_debug_bool ZL_warning_bool
+## OptionalDeps: Snag
+## X-Snag: 1
 ## Category: Audio & Video
 ## Category-deDE: Audio & Video
 ## Category-esES: Audio y vídeo

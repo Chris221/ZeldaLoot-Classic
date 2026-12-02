@@ -18,6 +18,7 @@ function zl.SlashCommandHandler(msg)
 		printCmd('channel [Master|SFX|Music|Ambience|Dialog] ', ZL_SLASH_CHANNELS)
 		print(ZL_SLASH_CHANNELS_EXTRA)
 		printCmd('reset ', ZL_SLASH_RESETS)
+		printCmd('bug ', 'Where to send error reports (the Snag addon)')
 		print('|cffffaa00/zl test [green|blue|purple|orange] |r- ' .. ZL_SLASH_TEST)
 	elseif (msg == 'dump') then
 		Dump_config(msg)
@@ -75,6 +76,13 @@ function zl.SlashCommandHandler(msg)
 		else
 			ZL_config["settings"]["channel"] = "SFX"
 			ZL_Print(ZL_SLASH_DEFAULT)
+		end
+	elseif (msg == 'bug' or msg:find('^bug%s')) then
+		-- Error reports come from the Snag addon now (## X-Snag in the TOCs).
+		if (SlashCmdList and SlashCmdList.SNAG) then
+			ZL_Print('Bug reports moved to Snag: type /snag.')
+		else
+			ZL_Print('Install Snag to send bug reports.')
 		end
 	elseif (msg == 'reset') then
 		Reset_config(true)
