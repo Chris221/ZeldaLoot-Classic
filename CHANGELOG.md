@@ -2,7 +2,7 @@
 
 ## Changes
 ### Unreleased
-- ZeldaLoot now offers to copy an error report when it hits a bug. Paste it at chrissiena.com/bugs. Use `/zl bug` to copy your recent ones (up to 5) and paste them together
+- ZeldaLoot's Lua errors now go to [Snag](https://github.com/Chris221/Snag), which addon managers install with ZeldaLoot. When ZeldaLoot hits a bug, a chat line says so; type `/snag` to copy the report and paste it at chrissiena.com/bugs. `/zl bug` points you there
 
 ### Changes in 2.4.0
 - Added support for World of Warcraft: Forever

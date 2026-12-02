@@ -4,7 +4,6 @@
 			<OnLoad>
 				self:RegisterEvent("CHAT_MSG_LOOT")
 				self:RegisterEvent("ADDON_LOADED")
-				self:RegisterEvent("PLAYER_LOGIN")
 				self:RegisterEvent("PLAYER_LOGOUT")
 				-- The loot-window fallback only runs where loot chat can be secret
 				-- (Midnight/Forever). pcall: not every client documents these events,
