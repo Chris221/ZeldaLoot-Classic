@@ -1,6 +1,9 @@
 # [ZeldaLoot Classic](https://www.curseforge.com/wow/addons/zeldaloot-classic)
 
 ## Changes
+### Unreleased
+- ZeldaLoot now offers to copy an error report when it hits a bug. Paste it at chrissiena.com/bugs. Use `/zl bug` to see the last one
+
 ### Changes in 2.4.0
 - Added support for World of Warcraft: Forever
 - Updated for Midnight (Retail 12.1.0)

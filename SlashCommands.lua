@@ -1,3 +1,5 @@
+local _, ns = ...
+
 local zl = {};
 
 local function printCmd(cmd, desc)
@@ -18,6 +20,7 @@ function zl.SlashCommandHandler(msg)
 		printCmd('channel [Master|SFX|Music|Ambience|Dialog] ', ZL_SLASH_CHANNELS)
 		print(ZL_SLASH_CHANNELS_EXTRA)
 		printCmd('reset ', ZL_SLASH_RESETS)
+		printCmd('bug ', 'Show the last error report to copy')
 		print('|cffffaa00/zl test [green|blue|purple|orange] |r- ' .. ZL_SLASH_TEST)
 	elseif (msg == 'dump') then
 		Dump_config(msg)
@@ -75,6 +78,13 @@ function zl.SlashCommandHandler(msg)
 		else
 			ZL_config["settings"]["channel"] = "SFX"
 			ZL_Print(ZL_SLASH_DEFAULT)
+		end
+	elseif (msg == 'bug' or msg:find('^bug%s')) then
+		-- ns.bugReporter is nil until PLAYER_LOGIN, so say so instead of erroring before then
+		if (ns.bugReporter) then
+			ns.bugReporter:HandleSlash(msg:match('^bug%s*(.-)%s*$') or '', ZL_Print)
+		else
+			ZL_Print('The bug reporter is not ready yet.')
 		end
 	elseif (msg == 'reset') then
 		Reset_config(true)

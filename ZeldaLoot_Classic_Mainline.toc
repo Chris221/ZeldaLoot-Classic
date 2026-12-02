@@ -16,7 +16,7 @@
 ## Version: 2.4.0
 ## IconTexture: Interface\AddOns\ZeldaLoot_Classic\Media\icon
 
-## SavedVariables: ZL_config ZL_debug_bool ZL_warning_bool
+## SavedVariables: ZL_config ZL_debug_bool ZL_warning_bool ZL_bugReport
 ## Category: Audio & Video
 ## Category-deDE: Audio & Video
 ## Category-esES: Audio y vídeo
@@ -55,6 +55,8 @@ Locale\ZL_enUS.lua
 ConfigPanel_scripts.lua
 ConfigPanel.xml
 
+BugReportCore.lua
+BugReport.lua
 SlashCommands.lua
 
 ZeldaLoot_Classic.lua

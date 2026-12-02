@@ -1,3 +1,5 @@
+local _, ns = ...
+
 function ZL_Print(msg)
 	DEFAULT_CHAT_FRAME:AddMessage(ZL_AddonColor .. ZL_AddonName .. '|r ' .. tostring(msg))
 end
@@ -383,6 +385,8 @@ function ZeldaFrame_OnEvent(self, event, ...)
 			ZL_config = zl_config
 		end
 
+		ZL_bugReport = ZL_bugReport or { never = false, dev = false, recent = {} }
+
 		Update_config(false)
 		ZL_Print(ZL_AddonVersion .. ZL_LOADED)
 		ZL_Print(ZL_LOADED_TEXT_1)
@@ -404,6 +408,18 @@ function ZeldaFrame_OnEvent(self, event, ...)
 				InterfaceAddOnsList_Update()
 			end
 		end
+	end
+
+	if (event == "PLAYER_LOGIN") then
+		if (ns.BugReport) then
+			ns.bugReporter = ns.BugReport.Start{
+				folder = "ZeldaLoot_Classic",
+				title = "ZeldaLoot",
+				slash = "zl",
+				state = function() return ZL_bugReport end,
+			}
+		end
+		return
 	end
 
 	if (((event == "ADDON_LOADED") and (arg1 == "ZeldaLoot_Classic")) or (event == "PLAYER_LOGOUT")) then
