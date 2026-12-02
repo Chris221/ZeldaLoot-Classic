@@ -20,7 +20,7 @@ function zl.SlashCommandHandler(msg)
 		printCmd('channel [Master|SFX|Music|Ambience|Dialog] ', ZL_SLASH_CHANNELS)
 		print(ZL_SLASH_CHANNELS_EXTRA)
 		printCmd('reset ', ZL_SLASH_RESETS)
-		printCmd('bug ', 'Show the last error report to copy')
+		printCmd('bug ', 'Copy your recent error reports (up to 5)')
 		print('|cffffaa00/zl test [green|blue|purple|orange] |r- ' .. ZL_SLASH_TEST)
 	elseif (msg == 'dump') then
 		Dump_config(msg)
