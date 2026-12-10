@@ -39,6 +39,7 @@
 ## X-WoWI-ID: 26421
 
 Locale\ZL_Globals.lua
+Locale\ZL_enUS.lua
 Locale\ZL_zhTW.lua
 Locale\ZL_zhCN.lua
 Locale\ZL_ptBR.lua
@@ -49,7 +50,6 @@ Locale\ZL_ruRU.lua
 Locale\ZL_deDE.lua
 Locale\ZL_esES.lua
 Locale\ZL_frFR.lua
-Locale\ZL_enUS.lua
 
 ConfigPanel_scripts.lua
 ConfigPanel.xml

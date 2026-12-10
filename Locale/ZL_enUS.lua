@@ -1,6 +1,9 @@
 -- English translation (default)
 
-if ((GetLocale() ~= "frFR") and (GetLocale() ~= "esES") and (GetLocale() ~= "deDE") and (GetLocale() ~= "ruRU") and (GetLocale() ~= "esMX") and (GetLocale() ~= "itIT") and (GetLocale() ~= "koKR") and (GetLocale() ~= "ptBR") and (GetLocale() ~= "zhCN") and (GetLocale() ~= "zhTW")) then
+-- Always loaded, and loaded before every other locale file (see the .toc files).
+-- The player's locale file then overwrites these, so any key a translation is
+-- missing shows in English instead of nil. build.js checks the keys match.
+do
 
 	ZL_config_TITLE       = "ZeldaLoot Configuration"
 
