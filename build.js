@@ -79,6 +79,11 @@ var removeList = [
   'package-lock.json',
   'package.json',
   'build.js',
+  //Remove release tooling (the packager skips these too, see .pkgmeta)
+  'tools',
+  '.pkgmeta',
+  'CONTRIBUTING.md',
+  'RELEASE_NOTES.md',
   //Remove Folders
   'Old Sounds',
   'Sounds',
@@ -88,36 +93,8 @@ var removeList = [
   'build',
 ];
 
-//Locale check: every translation must define exactly the keys English does.
-//ZL_enUS.lua loads first as the fallback, so a missing key would quietly show
-//English in that locale; fail the build instead so it gets translated.
-function checkLocaleKeys() {
-  const localeDir = path.join(rootDirectoryPath, 'Locale');
-  const keysOf = (file) => new Set(
-    [...fs.readFileSync(path.join(localeDir, file), 'utf8').matchAll(/^\s*(ZL_[A-Za-z0-9_]+)\s*=/gm)]
-      .map(m => m[1])
-  );
-  const english = keysOf('ZL_enUS.lua');
-  const problems = [];
-
-  fs.readdirSync(localeDir)
-    .filter(f => /^ZL_[a-z]{2}[A-Z]{2}\.lua$/.test(f) && f !== 'ZL_enUS.lua')
-    .forEach(f => {
-      const keys = keysOf(f);
-      const missing = [...english].filter(k => !keys.has(k));
-      const extra = [...keys].filter(k => !english.has(k));
-      if (missing.length) problems.push(`${f} is missing: ${missing.join(', ')}`);
-      if (extra.length) problems.push(`${f} has keys English lacks: ${extra.join(', ')}`);
-    });
-
-  if (problems.length) {
-    console.error('Locale keys do not match ZL_enUS.lua:\n  ' + problems.join('\n  '));
-    process.exit(1);
-  }
-  console.log(`Locale keys OK (${english.size} keys)`);
-}
-
-checkLocaleKeys();
+//Locale check: stop if any translation's keys differ from ZL_enUS.lua
+require('./tools/check-locales')(path.join(rootDirectoryPath, 'Locale'));
 
 //Script - Zip
 new Promise(res => fs.readdir(rootDirectoryPath, (err, files) => {
