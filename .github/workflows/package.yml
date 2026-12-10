@@ -20,6 +20,10 @@ jobs:
       - name: Release notes
         run: bash tools/release-notes.sh
 
+      # Every Locale/ZL_*.lua must define exactly the keys ZL_enUS.lua does.
+      - name: Locale keys
+        run: node tools/check-locales.js
+
       - uses: BigWigsMods/packager@v2
         with:
           args: -d

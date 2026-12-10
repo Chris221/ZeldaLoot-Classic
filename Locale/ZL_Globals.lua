@@ -4,7 +4,9 @@ ZL_SET_OOT              = "OOT: Ocarina of Time Orchestrated"
 ZL_SET_TP               = "TP: Twilight Princess"
 
 -- General Global Variables
-ZL_AddonVersion         = "|cff00ff002.4.0|r"
+-- Read from the TOC's ## Version so the login message can never go stale
+local ZL_GetAddOnMetadata = (C_AddOns and C_AddOns.GetAddOnMetadata) or GetAddOnMetadata
+ZL_AddonVersion         = "|cff00ff00" .. (ZL_GetAddOnMetadata and ZL_GetAddOnMetadata("ZeldaLoot_Classic", "Version") or "?") .. "|r"
 ZL_AddonName            = "ZeldaLoot Classic"
 ZL_AddonColor           = "|cff00ffff"
 ZL_soundHandle          = 0
