@@ -6,6 +6,9 @@ local function printCmd(cmd, desc)
 end
 
 function zl.SlashCommandHandler(msg)
+	-- "/zl Debug" and "/zl test green " work the same as "/zl debug"
+	msg = string.lower((msg or ""):match("^%s*(.-)%s*$"))
+
 	if (msg == 'help' or msg == '?' or msg == 'h') then
 		ZL_Print(ZL_SLASH_COMMANDS)
 		printCmd('', ZL_SLASH_OPEN_SETTINGS)
@@ -30,6 +33,7 @@ function zl.SlashCommandHandler(msg)
 			ZL_debug_bool = true
 			ZL_Print(ZL_SLASH_DEBUG_ENABLED)
 		end
+		Sync_panel_widgets()
 	elseif (msg == 'warnings' or msg == 'warning' or msg == 'warn') then
 		if (ZL_warning_bool) then
 			ZL_warning_bool = false
@@ -38,6 +42,7 @@ function zl.SlashCommandHandler(msg)
 			ZL_warning_bool = true
 			ZL_Print(ZL_SLASH_WARNING_ENABLED)
 		end
+		Sync_panel_widgets()
 	elseif (msg:find('^ext')) then
 		local msgLower = string.lower(msg)
 		if (msgLower:find('mp3')) then
@@ -56,6 +61,7 @@ function zl.SlashCommandHandler(msg)
 			ZL_config["settings"]["ext"] = "wav"
 			ZL_Print(ZL_SLASH_WAV)
 		end
+		Sync_panel_widgets()
 	elseif (msg:find('^channel')) then
 		local msgLower = string.lower(msg)
 		if (msgLower:find('master')) then
@@ -77,6 +83,7 @@ function zl.SlashCommandHandler(msg)
 			ZL_config["settings"]["channel"] = "SFX"
 			ZL_Print(ZL_SLASH_DEFAULT)
 		end
+		Sync_panel_widgets()
 	elseif (msg == 'bug' or msg:find('^bug%s')) then
 		-- Error reports come from the Snag addon now (## X-Snag in the TOCs).
 		if (SlashCmdList and SlashCmdList.SNAG) then
