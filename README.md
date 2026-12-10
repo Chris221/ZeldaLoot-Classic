@@ -23,6 +23,12 @@ English, French, German, Spanish (Spain and Mexico), Italian, Portuguese (Brazil
 If you play in a language that isn't listed, or sounds aren't playing for you in your language, please let me know.
 
 ## Changes
+### Changes in 2.5.1
+- Updated for Midnight (Retail 12.2.0)
+- The login message shows the right version again (2.5.0 said 2.4.0)
+- Slash commands ignore capital letters and extra spaces, so `/zl Debug` and `/zl test Green` work instead of opening the settings page
+- `/zl debug`, `/zl warnings`, `/zl ext` and `/zl channel` now update the settings page right away if it is open
+
 ### Changes in 2.5.0
 - ZeldaLoot's Lua errors now go to [Snag](https://github.com/Chris221/Snag), which addon managers install with ZeldaLoot. When ZeldaLoot hits a bug, a chat line says so; type `/snag` to copy the report and paste it at chrissiena.com/bugs. `/zl bug` points you there
 
