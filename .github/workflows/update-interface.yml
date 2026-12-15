@@ -21,8 +21,7 @@ jobs:
 
       # The updater picks a flavor from the filename suffix, which misfires on two of our files:
       # - ZeldaLoot_Classic.toc ends in "_Classic", so it gets the Mists Classic version.
-      #   This fallback TOC mirrors Mainline, so copy Mainline's versions into it. Restore it
-      #   first, since the updater's rewrite also strips this file's CRLF line ending.
+      #   This fallback TOC mirrors Mainline, so restore it and copy Mainline's versions into it.
       # - Its Camelot pattern never matches "_Camelot.toc", so that file gets retail versions.
       #   Camelot shipped as WoW Forever (product "wowf"), so read its live version from
       #   Blizzard's patch server instead. If that lookup fails, keep the file as committed.
