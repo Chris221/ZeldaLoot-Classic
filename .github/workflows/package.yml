@@ -24,7 +24,8 @@ jobs:
       - name: Locale keys
         run: node tools/check-locales.js
 
-      - uses: BigWigsMods/packager@v2
+      # Same packager as release.yml (see the note there).
+      - uses: BigWigsMods/packager@e45e037683fa92761a836be9f35833248e813c16
         with:
           args: -d
 
