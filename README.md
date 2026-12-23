@@ -22,6 +22,9 @@ English, French, German, Spanish (Spain and Mexico), Italian, Portuguese (Brazil
 
 If you play in a language that isn't listed, or sounds aren't playing for you in your language, please let me know.
 
+### Bugs
+If ZeldaLoot Classic hits a Lua error, [Snag](https://github.com/Chris221/Snag) (installed with it by addon managers) prints a line in chat. Type `/snag` to copy the report and paste it at [bugs.chrissiena.com](https://bugs.chrissiena.com). Rather not copy and paste? [Snag Companion](https://bugs.chrissiena.com/app/download), a free Windows app, sends those reports for you and keeps ZeldaLoot Classic up to date.
+
 ## Changes
 ### Changes in 2.5.1
 - Updated for Midnight (Retail 12.2.0)
