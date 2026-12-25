@@ -124,12 +124,13 @@ do
 	ZL_SLASH_WARNING_DISABLED = "Warnings have been disabled"
 
 	ZL_SLASH_OPEN_SETTINGS = "Opens the settings."
+	ZL_SLASH_COMBAT = "The settings can't be opened in combat."
 	ZL_SLASH_DUMP_CONFIG = "Dumps the config."
 	ZL_SLASH_DEBUG = "Enables/Disables debug mode."
 	ZL_SLASH_WARNINGS = "Enables/Disables warnings."
 	ZL_SLASH_EXT = "Switches the audio file type between ogg and wav files."
-	ZL_SLASH_EXT_2 = "Switches the channel the audio file type that plays. (See `Type Options`)"
-	ZL_SLASH_EXT_EXTRA = 'Type Options: "wav", "ogg" [Default], "mp3"'
+	ZL_SLASH_EXT_2 = "Sets the audio file type. (See `Type Options`)"
+	ZL_SLASH_EXT_EXTRA = 'Type Options: "wav" [Default], "ogg", "mp3"'
 	ZL_SLASH_CHANNELS = "Switches the channel the audio plays on. (See `Channel Options`)"
 	ZL_SLASH_CHANNELS_EXTRA = 'Channel Options: "Master", "SFX" (Sound) [Default], "Music", "Ambience", "Dialog"'
 	ZL_SLASH_RESETS = "Resets the config."
@@ -147,6 +148,7 @@ do
 
 	ZL_SLASH_TEST = "Tests a sound effect."
 	ZL_SLASH_TEST_USAGE = "Usage: /zl test [green|blue|purple|orange]"
+	ZL_SLASH_TEST_MUTED = "The volume is set to 0%, so no sound will play."
 	ZL_SLASH_TEST_GREEN = "Testing green (uncommon) sound..."
 	ZL_SLASH_TEST_BLUE = "Testing blue (rare) sound..."
 	ZL_SLASH_TEST_PURPLE = "Testing purple (epic) sound..."

@@ -97,13 +97,15 @@ end
 -- initializes it when the panel opens, and touching the shared UIDropDownMenu
 -- state from addon code at other times (login, /zl reset with the panel
 -- closed) risks tainting Blizzard's own dropdowns on Classic clients.
+-- IsVisible, not IsShown: closing the settings window hides only the window,
+-- so the panel inside it still counts as shown.
 function Sync_panel_widgets()
 	if (ZL_config == nil) then return end
 
 	local scanCateg = { "green", "blue", "purple", "orange" }
 	local scanValues = { active = "loot", crafted = "crafts", received = "received" }
 	local panel = _G["ZL_configPanel"]
-	local panel_open = (panel ~= nil and panel:IsShown())
+	local panel_open = (panel ~= nil and panel:IsVisible())
 	local obj
 
 	for iCat, vCat in ipairs(scanCateg) do

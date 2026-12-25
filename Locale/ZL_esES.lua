@@ -121,14 +121,15 @@ if (GetLocale() == "esES") then
 	ZL_SLASH_WARNING_DISABLED = "Se han desactivado las advertencias"
 
 	ZL_SLASH_OPEN_SETTINGS = "Abre la configuración."
+	ZL_SLASH_COMBAT = "No se puede abrir la configuración en combate."
 	ZL_SLASH_DUMP_CONFIG = "Vuelca la configuración."
 	ZL_SLASH_DEBUG = "Habilita/deshabilita el modo de depuración."
 	ZL_SLASH_WARNINGS = "Habilita/deshabilita las advertencias."
 	ZL_SLASH_EXT = "Cambia el tipo de archivo de audio entre archivos ogg y wav."
-	ZL_SLASH_EXT_2 = "Cambia el canal según el tipo de archivo de audio que se reproduce. (Consulte `Opciones de tipo`)"
-	ZL_SLASH_EXT_EXTRA = 'Opciones de tipo: "wav", "ogg" [Predeterminado], "mp3"'
+	ZL_SLASH_EXT_2 = "Establece el tipo de archivo de audio. (Consulte `Opciones de tipo`)"
+	ZL_SLASH_EXT_EXTRA = 'Opciones de tipo: "wav" [Predeterminado], "ogg", "mp3"'
 	ZL_SLASH_CHANNELS = "Cambia el canal en el que se reproduce el audio. (Consulte `Opciones de canal`)"
-	ZL_SLASH_CHANNELS_EXTRA = 'Opciones de canal: "Maestro", "SFX" (Sonido) [Predeterminado], "Música", "Ambiente", "Diálogo"'
+	ZL_SLASH_CHANNELS_EXTRA = 'Opciones de canal: "Master", "SFX" (Sonido) [Predeterminado], "Music", "Ambience", "Dialog"'
 	ZL_SLASH_RESETS = "Restablece la configuración."
 
 	ZL_SLASH_MP3 = "La extensión de audio se ha cambiado a archivos .mp3 [Experimental]"
@@ -144,6 +145,7 @@ if (GetLocale() == "esES") then
 
 	ZL_SLASH_TEST = "Prueba un efecto de sonido."
 	ZL_SLASH_TEST_USAGE = "Uso: /zl test [green|blue|purple|orange]"
+	ZL_SLASH_TEST_MUTED = "El volumen está al 0%, así que no se reproducirá ningún sonido."
 	ZL_SLASH_TEST_GREEN = "Probando sonido verde (poco común)..."
 	ZL_SLASH_TEST_BLUE = "Probando sonido azul (raro)..."
 	ZL_SLASH_TEST_PURPLE = "Probando sonido púrpura (épico)..."

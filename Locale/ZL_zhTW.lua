@@ -119,12 +119,13 @@ if (GetLocale() == "zhTW") then
 	ZL_SLASH_WARNING_DISABLED = "警告已停用"
 
 	ZL_SLASH_OPEN_SETTINGS = "開啟設定。"
+	ZL_SLASH_COMBAT = "戰鬥中無法開啟設定。"
 	ZL_SLASH_DUMP_CONFIG = "匯出設定。"
 	ZL_SLASH_DEBUG = "啟用/停用除錯模式。"
 	ZL_SLASH_WARNINGS = "啟用/停用警告。"
 	ZL_SLASH_EXT = "在 ogg 和 wav 檔案之間切換音訊檔案類型。"
-	ZL_SLASH_EXT_2 = "切換播放的音訊檔案類型的頻道。（參見 `類型選項`）"
-	ZL_SLASH_EXT_EXTRA = '類型選項："wav"、"ogg" [預設]、"mp3"'
+	ZL_SLASH_EXT_2 = "設定音訊檔案類型。（參見 `類型選項`）"
+	ZL_SLASH_EXT_EXTRA = '類型選項："wav" [預設]、"ogg"、"mp3"'
 	ZL_SLASH_CHANNELS = "切換音訊播放的頻道。（參見 `頻道選項`）"
 	ZL_SLASH_CHANNELS_EXTRA = '頻道選項："Master"、"SFX"（音效）[預設]、"Music"、"Ambience"、"Dialog"'
 	ZL_SLASH_RESETS = "重置設定。"
@@ -142,6 +143,7 @@ if (GetLocale() == "zhTW") then
 
 	ZL_SLASH_TEST = "測試音效。"
 	ZL_SLASH_TEST_USAGE = "用法：/zl test [green|blue|purple|orange]"
+	ZL_SLASH_TEST_MUTED = "音量設定為 0%，因此不會播放聲音。"
 	ZL_SLASH_TEST_GREEN = "正在測試綠色（優良）音效..."
 	ZL_SLASH_TEST_BLUE = "正在測試藍色（稀有）音效..."
 	ZL_SLASH_TEST_PURPLE = "正在測試紫色（史詩）音效..."
