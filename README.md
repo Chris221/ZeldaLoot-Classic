@@ -26,6 +26,14 @@ If you play in a language that isn't listed, or sounds aren't playing for you in
 If ZeldaLoot Classic hits a Lua error, [Snag](https://github.com/Chris221/Snag) (installed with it by addon managers) prints a line in chat. Type `/snag` to copy the report and paste it at [bugs.chrissiena.com](https://bugs.chrissiena.com). Rather not copy and paste? [Snag Companion](https://bugs.chrissiena.com/app/download), a free Windows app, sends those reports for you and keeps ZeldaLoot Classic up to date.
 
 ## Changes
+### Changes in 2.5.2
+- A worse item no longer cuts off a better item's sound (auto-looting an epic and then a green now plays the epic's sound to the end)
+- `/zl` in combat now says the settings can't be opened in combat
+- `/zl ?` shows the right default file type (wav) and, in German, French, Spanish (Spain) and Russian, channel names that work
+- `/zl channel` with a name it doesn't know keeps your channel and lists the options instead of switching to SFX
+- `/zl test` tells you when the volume is set to 0%
+- The settings page's dropdowns are no longer rebuilt after you close the settings window
+
 ### Changes in 2.5.1
 - Updated for Midnight (Retail 12.2.0)
 - The login message shows the right version again (2.5.0 said 2.4.0)

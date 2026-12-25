@@ -1,6 +1,14 @@
 # [ZeldaLoot Classic](https://www.curseforge.com/wow/addons/zeldaloot-classic)
 
 ## Changes
+### Changes in 2.5.2
+- A worse item no longer cuts off a better item's sound (auto-looting an epic and then a green now plays the epic's sound to the end)
+- `/zl` in combat now says the settings can't be opened in combat
+- `/zl ?` shows the right default file type (wav) and, in German, French, Spanish (Spain) and Russian, channel names that work
+- `/zl channel` with a name it doesn't know keeps your channel and lists the options instead of switching to SFX
+- `/zl test` tells you when the volume is set to 0%
+- The settings page's dropdowns are no longer rebuilt after you close the settings window
+
 ### Changes in 2.5.1
 - Updated for Midnight (Retail 12.2.0)
 - The login message shows the right version again (2.5.0 said 2.4.0)
