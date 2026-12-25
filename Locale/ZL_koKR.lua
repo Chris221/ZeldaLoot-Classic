@@ -121,12 +121,13 @@ if (GetLocale() == "koKR") then
 	ZL_SLASH_WARNING_DISABLED = "경고가 비활성화되었습니다"
 
 	ZL_SLASH_OPEN_SETTINGS = "설정을 엽니다."
+	ZL_SLASH_COMBAT = "전투 중에는 설정을 열 수 없습니다."
 	ZL_SLASH_DUMP_CONFIG = "설정을 덤프합니다."
 	ZL_SLASH_DEBUG = "디버그 모드를 활성화/비활성화합니다."
 	ZL_SLASH_WARNINGS = "경고를 활성화/비활성화합니다."
 	ZL_SLASH_EXT = "오디오 파일 유형을 ogg와 wav 사이에서 전환합니다."
-	ZL_SLASH_EXT_2 = "재생되는 오디오 파일 유형의 채널을 전환합니다. (`유형 옵션` 참조)"
-	ZL_SLASH_EXT_EXTRA = '유형 옵션: "wav", "ogg" [기본값], "mp3"'
+	ZL_SLASH_EXT_2 = "오디오 파일 유형을 설정합니다. (`유형 옵션` 참조)"
+	ZL_SLASH_EXT_EXTRA = '유형 옵션: "wav" [기본값], "ogg", "mp3"'
 	ZL_SLASH_CHANNELS = "오디오가 재생되는 채널을 전환합니다. (`채널 옵션` 참조)"
 	ZL_SLASH_CHANNELS_EXTRA = '채널 옵션: "Master", "SFX" (사운드) [기본값], "Music", "Ambience", "Dialog"'
 	ZL_SLASH_RESETS = "설정을 초기화합니다."
@@ -144,6 +145,7 @@ if (GetLocale() == "koKR") then
 
 	ZL_SLASH_TEST = "사운드 효과를 테스트합니다."
 	ZL_SLASH_TEST_USAGE = "사용법: /zl test [green|blue|purple|orange]"
+	ZL_SLASH_TEST_MUTED = "볼륨이 0%로 설정되어 있어 소리가 재생되지 않습니다."
 	ZL_SLASH_TEST_GREEN = "녹색 (고급) 사운드 테스트 중..."
 	ZL_SLASH_TEST_BLUE = "파란색 (희귀) 사운드 테스트 중..."
 	ZL_SLASH_TEST_PURPLE = "보라색 (영웅) 사운드 테스트 중..."

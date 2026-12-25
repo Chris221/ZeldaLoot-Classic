@@ -5,6 +5,15 @@ local function printCmd(cmd, desc)
 	print('|cffffaa00/zeldaloot ' .. cmd .. '|r- ' .. desc)
 end
 
+local function testSound(index, text)
+	if (Get_sound_volume() == 0) then
+		ZL_Print(ZL_SLASH_TEST_MUTED)
+		return
+	end
+	Test_zl_sound(index)
+	ZL_Print(text)
+end
+
 function zl.SlashCommandHandler(msg)
 	-- "/zl Debug" and "/zl test green " work the same as "/zl debug"
 	msg = string.lower((msg or ""):match("^%s*(.-)%s*$"))
@@ -79,9 +88,12 @@ function zl.SlashCommandHandler(msg)
 		elseif (msgLower:find('dialog')) then
 			ZL_config["settings"]["channel"] = "Dialog"
 			ZL_Print(ZL_SLASH_DIALOG)
-		else
+		elseif (msg == 'channel') then
 			ZL_config["settings"]["channel"] = "SFX"
 			ZL_Print(ZL_SLASH_DEFAULT)
+		else
+			-- Not a channel: change nothing and list the real ones
+			ZL_Print(ZL_SLASH_CHANNELS_EXTRA)
 		end
 		Sync_panel_widgets()
 	elseif (msg == 'bug' or msg:find('^bug%s')) then
@@ -96,20 +108,19 @@ function zl.SlashCommandHandler(msg)
 	elseif (msg:find('^test')) then
 		local msgLower = string.lower(msg)
 		if (msgLower:find('green')) then
-			Test_zl_sound(2)
-			ZL_Print(ZL_SLASH_TEST_GREEN)
+			testSound(2, ZL_SLASH_TEST_GREEN)
 		elseif (msgLower:find('blue')) then
-			Test_zl_sound(3)
-			ZL_Print(ZL_SLASH_TEST_BLUE)
+			testSound(3, ZL_SLASH_TEST_BLUE)
 		elseif (msgLower:find('purple') or msgLower:find('epic')) then
-			Test_zl_sound(4)
-			ZL_Print(ZL_SLASH_TEST_PURPLE)
+			testSound(4, ZL_SLASH_TEST_PURPLE)
 		elseif (msgLower:find('orange') or msgLower:find('legendary')) then
-			Test_zl_sound(5)
-			ZL_Print(ZL_SLASH_TEST_ORANGE)
+			testSound(5, ZL_SLASH_TEST_ORANGE)
 		else
 			ZL_Print(ZL_SLASH_TEST_USAGE)
 		end
+	elseif (InCombatLockdown()) then
+		-- Blizzard doesn't let addons open the settings window in combat
+		ZL_Print(ZL_SLASH_COMBAT)
 	else
 		-- The settings panel looks categories up by ID, not by the category table
 		if Settings and Settings.OpenToCategory and ZL_SettingsCategory then

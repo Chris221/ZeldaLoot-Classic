@@ -121,14 +121,15 @@ if (GetLocale() == "frFR") then
 	ZL_SLASH_WARNING_DISABLED = "Les avertissements ont été désactivés"
 
 	ZL_SLASH_OPEN_SETTINGS = "Ouvre les paramètres."
+	ZL_SLASH_COMBAT = "Les paramètres ne peuvent pas être ouverts en combat."
 	ZL_SLASH_DUMP_CONFIG = "Décharges la configuration."
 	ZL_SLASH_DEBUG = "Active/Désactive le mode débogage."
 	ZL_SLASH_WARNINGS = "Active/Désactive les avertissements."
 	ZL_SLASH_EXT = "Permute le type de fichier audio entre les fichiers ogg et wav."
-	ZL_SLASH_EXT_2 = "Change le canal du type de fichier audio qui joue. (Voir `Options de saisie`)"
-	ZL_SLASH_EXT_EXTRA = 'Options de saisie: "wav", "ogg" [défaut], "mp3"'
+	ZL_SLASH_EXT_2 = "Définit le type de fichier audio. (Voir `Options de saisie`)"
+	ZL_SLASH_EXT_EXTRA = 'Options de saisie: "wav" [défaut], "ogg", "mp3"'
 	ZL_SLASH_CHANNELS = "Change le canal sur lequel l'audio est lu. (Voir `Options de canal`)"
-	ZL_SLASH_CHANNELS_EXTRA = 'Options de canal: "Maître", "SFX" (Son) [Défaut], "Musique", "Ambiance", "Dialogue"'
+	ZL_SLASH_CHANNELS_EXTRA = 'Options de canal: "Master", "SFX" (Son) [Défaut], "Music", "Ambience", "Dialog"'
 	ZL_SLASH_RESETS = "Réinitialise la configuration."
 
 	ZL_SLASH_MP3 = "L'extension audio a été basculée vers les fichiers .mp3 [Expérimental]"
@@ -144,6 +145,7 @@ if (GetLocale() == "frFR") then
 
 	ZL_SLASH_TEST = "Teste un effet sonore."
 	ZL_SLASH_TEST_USAGE = "Utilisation: /zl test [green|blue|purple|orange]"
+	ZL_SLASH_TEST_MUTED = "Le volume est à 0%, aucun son ne sera joué."
 	ZL_SLASH_TEST_GREEN = "Test du son vert (inhabituel)..."
 	ZL_SLASH_TEST_BLUE = "Test du son bleu (rare)..."
 	ZL_SLASH_TEST_PURPLE = "Test du son violet (épique)..."

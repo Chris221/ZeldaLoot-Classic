@@ -19,6 +19,15 @@ local ZL_volume_restore = nil
 -- bumped on every scaled playback so only the latest timer restores
 local ZL_volume_token = 0
 
+-- The loot sound playing now: { index = <quality>, ends = <GetTime()> }, or nil
+-- after a test sound. Lets Play_loot_sound keep a better item's sound going.
+local ZL_loot_sound = nil
+
+local function Sound_duration(sound_set, sound_file)
+	local durations = ZL_SOUND_DURATIONS[sound_set]
+	return durations and durations[sound_file] or 20
+end
+
 -- Puts the channel back to its pre-scaling value, but only if it still holds
 -- the value we set: a change the player made meanwhile (e.g. in Blizzard's
 -- Sound settings) wins and is kept.
@@ -33,6 +42,7 @@ local function Restore_sound_volume()
 	end
 end
 
+-- Always plays, stopping any sound still going. Returns true if it started.
 function Play_zeldaSound(index, sound_file)
 	local sound_set = Get_sound_set(index)
 	local willPlay = nil
@@ -49,6 +59,7 @@ function Play_zeldaSound(index, sound_file)
 		end
 		StopSound(ZL_soundHandle, 0)
 	end
+	ZL_loot_sound = nil
 
 	-- Restore before re-saving the original for the new sound, so a rapid
 	-- re-trigger never saves an already-scaled value as the "original". Runs
@@ -85,9 +96,7 @@ function Play_zeldaSound(index, sound_file)
 
 			ZL_volume_token = ZL_volume_token + 1
 			local myToken = ZL_volume_token
-			local durations = ZL_SOUND_DURATIONS[sound_set]
-			local duration = durations and durations[sound_file] or 20
-			C_Timer.After(duration + ZL_VOLUME_RESTORE_MARGIN, function()
+			C_Timer.After(Sound_duration(sound_set, sound_file) + ZL_VOLUME_RESTORE_MARGIN, function()
 				if (myToken == ZL_volume_token) then
 					Restore_sound_volume()
 				end
@@ -108,6 +117,25 @@ function Play_zeldaSound(index, sound_file)
 		if (ZL_warning_bool or ZL_debug_bool) then
 			ZL_Print(warning_text .. ZL_NOT_PLAYING .. " " .. mess .. " " .. ZL_LIKELY_DUE_TO .. " [" .. sound_channel .. "] " .. ZL_BEING_MUTED)
 		end
+	end
+
+	return willPlay
+end
+
+-- Plays the sound for a looted item, unless a better item's sound is still
+-- going: auto-loot prints a line per item, so a green right after an epic
+-- would otherwise cut the epic's sound off.
+local function Play_loot_sound(index)
+	local now = GetTime()
+	if (ZL_loot_sound and index < ZL_loot_sound.index and now < ZL_loot_sound.ends) then
+		return
+	end
+
+	local sound_file = ZL_config[ZL_QUALITY_GROUPS[index]]["sound"]
+	if (Play_zeldaSound(index, sound_file)) then
+		local sound_set = Get_sound_set(index)
+		local duration = Sound_duration(sound_set, Get_clamped_sound(sound_set, sound_file))
+		ZL_loot_sound = { index = index, ends = now + duration }
 	end
 end
 
@@ -332,7 +360,7 @@ Play_pending_loot = function()
 	if (#waiting > 0) then Schedule_loot_check() end
 
 	if (best) then
-		Play_zeldaSound(best, ZL_config[ZL_QUALITY_GROUPS[best]]["sound"])
+		Play_loot_sound(best)
 	end
 end
 
@@ -451,7 +479,7 @@ function ZeldaFrame_OnEvent(self, event, ...)
 				(ZL_config[zl_group]["crafted"] and Matches_loot(arg1, ZL_LOOT_MATCH.crafted)) or
 				(ZL_config[zl_group]["received"] and Matches_loot(arg1, ZL_LOOT_MATCH.received))
 			) then
-				Play_zeldaSound(index, ZL_config[zl_group]["sound"])
+				Play_loot_sound(index)
 			end
 		end
 	end
